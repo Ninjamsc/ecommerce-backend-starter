@@ -54,16 +54,21 @@ public class ProductResolver {
 
     @MutationMapping
     public Product updateProduct(@Argument String id, @Argument String name,
-            @Argument double price, @Argument String alt,
+            @Argument Double price, @Argument String alt,
             @Argument String image, @Argument List<String> tags) {
         Optional<Product> optionalProduct = productRepository.findById(id);
         if (optionalProduct.isPresent()) {
             Product product = optionalProduct.get();
-            product.setName(name);
-            product.setPrice(price);
-            product.setAlt(alt);
-            product.setImage(image);
-            product.setTags(tags);
+            if (name != null)
+                product.setName(name);
+            if (price != null)
+                product.setPrice(price);
+            if (alt != null)
+                product.setAlt(alt);
+            if (image != null)
+                product.setImage(image);
+            if (tags != null)
+                product.setTags(tags);
             return productRepository.save(product);
         } else {
             throw new RuntimeException("Product not found with id: " + id);

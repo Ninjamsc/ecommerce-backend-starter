@@ -15,15 +15,20 @@ type Query {
 }
 
 type Mutation {
-  createProduct(input: ProductInput!): Product!
-  updateProduct(id: ID!, input: ProductInput!): Product
+  createProduct(
+    name: String!
+    price: Float!
+    alt: String
+    image: String
+    tags: [String!]
+  ): Product!
+  updateProduct(
+    id: ID!
+    name: String
+    price: Float
+    alt: String
+    image: String
+    tags: [String!]
+  ): Product
   deleteProduct(id: ID!): Boolean!
-}
-
-input ProductInput {
-  name: String!
-  price: Float!
-  alt: String
-  image: String
-  tags: [String!]
 }
